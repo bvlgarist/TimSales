@@ -873,7 +873,7 @@ fun HomeScreen(
 
     Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
         Text(
-            "TimSales",
+            "My Sales",
             color = Green,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold
