@@ -48,7 +48,7 @@ dependencies {
 // Decode the bundled Marcellus TTF into an Android font resource before resource processing.
 val generateMarcellusFont by tasks.registering {
     val encodedFont = layout.projectDirectory.file("src/main/assets/marcellus_regular.ttf.base64")
-    val outputFont = layout.buildDirectory.file("generated/res/font/marcellus_regular.ttf")
+    val outputFont = layout.buildDirectory.file("generated/marcellus/res/font/marcellus_regular.ttf")
     inputs.file(encodedFont)
     outputs.file(outputFont)
     doLast {
@@ -59,7 +59,7 @@ val generateMarcellusFont by tasks.registering {
     }
 }
 
-android.sourceSets.getByName("main").res.srcDir(layout.buildDirectory.dir("generated/res"))
+android.sourceSets.getByName("main").res.srcDir(layout.buildDirectory.dir("generated/marcellus/res"))
 tasks.named("preBuild").configure {
     dependsOn(generateMarcellusFont)
 }
