@@ -117,9 +117,9 @@ private object TimSalesSounds {
     )
 }
 
-private val Bg = Color(0xFF101410)
-private val Panel = Color(0xFF1C241F)
-private val Green = Color(0xFF42D392)
+private val Bg = Color(0xFF101010)
+private val Panel = Color(0xFF1D1D20)
+private val Green = Color(0xFFE2AD55)
 private val White = Color(0xFFF2F5F3)
 private val Muted = Color(0xFF9AA69E)
 private val Red = Color(0xFFFF7777)
