@@ -603,7 +603,7 @@ LaunchedEffect(
 
 
     MaterialTheme(
-        typography = Typography(defaultFontFamily = MarcellusFamily),
+        typography = Typography(),
         colorScheme = darkColorScheme(
             background = Bg,
             surface = Panel,
