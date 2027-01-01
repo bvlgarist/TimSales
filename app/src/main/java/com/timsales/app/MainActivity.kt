@@ -1065,7 +1065,7 @@ fun PlannerScreen(
                     "История",
                     color = Green,
                     fontSize = 23.sp,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = MarcellusFamily,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.4.sp
                 )
