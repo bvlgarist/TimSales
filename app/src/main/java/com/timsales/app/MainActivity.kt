@@ -961,6 +961,7 @@ fun PlannerScreen(
     var selectedForDeletion by remember {
     mutableStateOf<Appointment?>(null)
     }
+    var showClearHistoryConfirmation by remember { mutableStateOf(false) }
 
     val upcoming = appointments.filter {
         it.status == "Предстоящая"
@@ -1033,12 +1034,24 @@ fun PlannerScreen(
         
         if (history.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
-            Text(
-                "История",
-                color = Green,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "История",
+                    color = Green,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                OutlinedButton(
+                    onClick = { showClearHistoryConfirmation = true },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Red)
+                ) {
+                    Text("Очистить историю", fontSize = 12.sp)
+                }
+            }
 
             history.forEach { appointment ->
                 AppointmentCard(
@@ -1080,6 +1093,31 @@ fun PlannerScreen(
                     )
                 }
                 showForm = false
+            }
+        )
+    }
+
+    if (showClearHistoryConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showClearHistoryConfirmation = false },
+            title = { Text("Очистить историю") },
+            text = {
+                Text("Удалить все завершённые и отменённые встречи из истории? Предстоящие встречи и записи о продажах останутся без изменений.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        appointments.removeAll { it.status != "Предстоящая" }
+                        showClearHistoryConfirmation = false
+                    }
+                ) {
+                    Text("Очистить", color = Red)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearHistoryConfirmation = false }) {
+                    Text("Отмена")
+                }
             }
         )
     }
