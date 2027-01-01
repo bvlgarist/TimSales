@@ -641,8 +641,8 @@ LaunchedEffect(
                                     contentDescription = item,
                                     modifier = Modifier.size(36.dp),
                                     colorFilter = ColorFilter.tint(
-                                        if (page == item) Color(0xFF65D6A5)
-                                        else Color(0xFF78988A)
+                                        if (page == item) Green
+                                        else Color(0xFF9B835F)
                                     )
                                 )
                             },
@@ -652,7 +652,7 @@ LaunchedEffect(
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Green,
                                 selectedTextColor = Green,
-                                indicatorColor = Color(0xFF263B30),
+                                indicatorColor = Color(0xFF3A2D1C),
                                 unselectedIconColor = Muted,
                                 unselectedTextColor = Muted
                             )
