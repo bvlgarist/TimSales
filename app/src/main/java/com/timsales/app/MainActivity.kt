@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.KeyboardType
@@ -125,6 +126,7 @@ private val Green = Color(0xFFE2AD55)
 private val White = Color(0xFFF2F5F3)
 private val Muted = Color(0xFF9AA69E)
 private val Red = Color(0xFFFF7777)
+private val MarcellusFamily = FontFamily(Font(R.font.marcellus_regular, FontWeight.Normal))
 
 data class Product(
     val id: Int,
@@ -601,6 +603,7 @@ LaunchedEffect(
 
 
     MaterialTheme(
+        typography = Typography(defaultFontFamily = MarcellusFamily),
         colorScheme = darkColorScheme(
             background = Bg,
             surface = Panel,
@@ -982,7 +985,7 @@ fun PlannerScreen(
                 "Планировщик",
                 color = Green,
                 fontSize = 29.sp,
-                fontFamily = FontFamily.Serif,
+                fontFamily = MarcellusFamily,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.6.sp
             )
