@@ -7,7 +7,7 @@
     <application
         android:allowBackup="true"
         android:icon="@drawable/timsales_icon"
-        android:label="TimSales"
+        android:label="My Sales"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
